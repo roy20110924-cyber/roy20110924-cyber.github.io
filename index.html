@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的第一个网页</title>
+  <title>庆祝 ROY 网站建立成功！🎉</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -16,105 +16,398 @@
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       transition: background 0.4s;
       padding: 20px;
+      overflow-x: hidden;
     }
-
-    /* 深色模式：给 body 加一个 class 即可换肤 */
     body.dark {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
     }
 
     .card {
       background: rgba(255, 255, 255, 0.95);
       border-radius: 20px;
-      padding: 48px 40px;
+      padding: 40px 32px;
       text-align: center;
       max-width: 480px;
       width: 100%;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 10;
     }
+    body.dark .card { background: rgba(30, 41, 59, 0.95); color: #e2e8f0; }
 
-    body.dark .card {
-      background: rgba(30, 41, 59, 0.95);
-      color: #e2e8f0;
-    }
-
-    h1 { font-size: 2.2rem; margin-bottom: 12px; }
-    p.subtitle { color: #64748b; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 10px; }
+    p.subtitle { color: #64748b; margin-bottom: 16px; font-size: 0.95rem; }
     body.dark p.subtitle { color: #94a3b8; }
 
     #clock {
-      font-size: 2rem;
+      font-size: 1.6rem;
       font-weight: bold;
       font-variant-numeric: tabular-nums;
       color: #667eea;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       letter-spacing: 2px;
     }
     body.dark #clock { color: #a5b4fc; }
 
-    button {
+    /* 点一点大按钮 */
+    #tapBtn {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,0.8);
+      background: radial-gradient(circle at 30% 25%, #ff8fab, #e64980 70%);
+      color: #fff;
+      font-size: 1.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      box-shadow: 0 12px 30px rgba(230, 73, 128, 0.45);
+      transition: transform 0.12s, box-shadow 0.12s;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #tapBtn small { font-size: 0.85rem; font-weight: normal; opacity: 0.95; }
+    #tapBtn:active { transform: scale(0.9); box-shadow: 0 6px 18px rgba(230,73,128,0.5); }
+
+    .counter {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #764ba2;
+      margin-bottom: 6px;
+    }
+    body.dark .counter { color: #c4b5fd; }
+    #count { font-size: 1.6rem; color: #e64980; }
+
+    #lastTap { color: #64748b; font-size: 0.9rem; min-height: 1.4em; margin-bottom: 12px; }
+    body.dark #lastTap { color: #94a3b8; }
+
+    #status { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; }
+    body.dark #status { color: #94a3b8; }
+    .dot {
+      display: inline-block;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: #f59e0b;
+      vertical-align: middle;
+    }
+    .dot.ok { background: #10b981; }
+    .dot.off { background: #ef4444; }
+
+    button.secondary {
       border: none;
       border-radius: 999px;
-      padding: 12px 28px;
-      font-size: 1rem;
+      padding: 10px 24px;
+      font-size: 0.9rem;
       cursor: pointer;
-      margin: 6px;
-      background: #667eea;
+      background: #94a3b8;
       color: #fff;
       transition: transform 0.15s, opacity 0.15s;
+      touch-action: manipulation;
     }
-    button:hover { transform: translateY(-2px); opacity: 0.9; }
-    button.secondary { background: #94a3b8; }
+    button.secondary:hover { transform: translateY(-2px); opacity: 0.9; }
 
-    #greeting {
-      margin-top: 24px;
-      font-size: 1.1rem;
-      min-height: 1.5em;
-      color: #764ba2;
+    /* 飘起的 emoji */
+    .emoji-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUp 1.7s ease-out forwards;
     }
-    body.dark #greeting { color: #c4b5fd; }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(0.6) rotate(-8deg); opacity: 1; }
+      70%  { opacity: 1; }
+      100% { transform: translateY(-240px) scale(1.6) rotate(10deg); opacity: 0; }
+    }
+
+    /* 远程点一点横幅 */
+    #remoteBanner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #ffd93d;
+      color: #7a4b00;
+      font-weight: bold;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      z-index: 70;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #remoteBanner.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <canvas id="confetti"></canvas>
+  <div id="remoteBanner">🎉</div>
+
   <main class="card">
-    <h1>你好，世界！👋</h1>
-    <p class="subtitle">这是我创建的第一个网页</p>
+    <h1>🎉 庆祝 ROY 网站建立成功 🎉</h1>
+    <p class="subtitle">电脑和手机一起打开这个页面，随便哪台设备点一下，<br>所有设备都会同时庆祝！</p>
 
     <div id="clock">--:--:--</div>
 
-    <button id="greetBtn">点我试试</button>
-    <button id="themeBtn" class="secondary">切换深色模式</button>
+    <button id="tapBtn">👆 点一点<small>一起放礼花</small></button>
 
-    <p id="greeting"></p>
+    <div class="counter">大家已经庆祝 <span id="count">0</span> 次 🎊</div>
+    <p id="lastTap">还没有人点过，快来点第一下！</p>
+    <p id="status"><span class="dot" id="dot"></span><span id="statusText">连接中…</span></p>
+
+    <button id="themeBtn" class="secondary">切换深色模式</button>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.14.1/dist/mqtt.min.js"></script>
   <script>
-    // 1. 实时时钟
+    /* ============ 同步频道（全球唯一，避免和别人撞车） ============ */
+    var TOPIC = 'roy-astiqii0222-site/celebration';
+
+    /* ============ 工具 ============ */
+    var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    var SOURCE_NAME = isMobile ? '📱 手机' : '🖥️ 电脑';
+    var total = parseInt(localStorage.getItem('royCelebrateTotal') || '0', 10);
+
+    var countEl = document.getElementById('count');
+    var lastTapEl = document.getElementById('lastTap');
+    var statusText = document.getElementById('statusText');
+    var statusDot = document.getElementById('dot');
+    var banner = document.getElementById('remoteBanner');
+
+    function setTotal(v) {
+      total = Math.max(total, v || 0);
+      countEl.textContent = total;
+      try { localStorage.setItem('royCelebrateTotal', String(total)); } catch (e) {}
+    }
+    setTotal(total);
+
+    function setStatus(text, mode) {
+      statusText.textContent = text;
+      statusDot.className = 'dot' + (mode === 'ok' ? ' ok' : mode === 'off' ? ' off' : '');
+    }
+
+    var bannerTimer = null;
+    function showBanner(text) {
+      banner.textContent = text;
+      banner.classList.add('show');
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(function () { banner.classList.remove('show'); }, 2600);
+    }
+
+    function updateLastTap(src, t) {
+      var when = new Date(t).toLocaleTimeString('zh-CN', { hour12: false });
+      lastTapEl.textContent = '最近一次：' + src + ' · ' + when;
+    }
+
+    /* ============ 彩带（canvas 粒子） ============ */
+    var canvas = document.getElementById('confetti');
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var animating = false;
+    var COLORS = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff922b','#e64980','#9b5de5','#22d3ee'];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function burst(n) {
+      n = n || 90;
+      for (var i = 0; i < n; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: canvas.height * (0.25 + Math.random() * 0.3),
+          vx: (Math.random() - 0.5) * 16,
+          vy: -(Math.random() * 13 + 3),
+          g: 0.35 + Math.random() * 0.15,
+          size: 4 + Math.random() * 7,
+          color: COLORS[(Math.random() * COLORS.length) | 0],
+          rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.3,
+          life: 1
+        });
+      }
+      if (!animating) { animating = true; requestAnimationFrame(loop); }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(function (p) { return p.life > 0 && p.y < canvas.height + 60; });
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.011;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+        ctx.restore();
+      }
+      if (particles.length) { requestAnimationFrame(loop); }
+      else { animating = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+
+    /* ============ 飘 emoji ============ */
+    function emojiBurst() {
+      var emojis = ['🎉','🎊','✨','🥳','🎈','⭐','🎂'];
+      for (var i = 0; i < 14; i++) {
+        var s = document.createElement('span');
+        s.className = 'emoji-burst';
+        s.textContent = emojis[(Math.random() * emojis.length) | 0];
+        s.style.left = (8 + Math.random() * 84) + 'vw';
+        s.style.top = (20 + Math.random() * 45) + 'vh';
+        s.style.fontSize = (20 + Math.random() * 32) + 'px';
+        s.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(s);
+        setTimeout(function () { s.remove(); }, 2400);
+      }
+    }
+
+    /* ============ 音效（仅在用户点过后才会响） ============ */
+    var actx = null;
+    function playSound() {
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state !== 'running') return;
+        var o = actx.createOscillator();
+        var g = actx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(880, actx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1318, actx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.12, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.35);
+        o.connect(g); g.connect(actx.destination);
+        o.start(); o.stop(actx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    /* ============ 庆祝动作（本机和远端共用） ============ */
+    function celebrate() {
+      burst(100);
+      emojiBurst();
+      playSound();
+    }
+
+    /* ============ 点一点按钮 ============ */
+    var mqttClient = null;
+    document.getElementById('tapBtn').addEventListener('click', function () {
+      // 首次点击解锁音频
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+      } catch (e) {}
+
+      setTotal(total + 1);
+      var msg = JSON.stringify({ count: total, source: SOURCE_NAME, t: Date.now() });
+      if (mqttClient && mqttClient.connected) {
+        try { mqttClient.publish(TOPIC, msg, { qos: 0, retain: true }); } catch (e) {}
+      }
+      celebrate();
+      updateLastTap(SOURCE_NAME, Date.now());
+    });
+
+    /* ============ 时钟 ============ */
     function updateClock() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      document.getElementById("clock").textContent =
-        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      var now = new Date();
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      document.getElementById('clock').textContent =
+        pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
     }
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 2. 随机问候语
-    const greetings = [
-      "网页就是 HTML + CSS + JavaScript 组成的 🎉",
-      "你也可以把它改造成自己的个人主页！",
-      "保存文件后刷新浏览器就能看到效果 ✨",
-      "下一步：学习更多 HTML 标签和 CSS 布局",
-    ];
-    document.getElementById("greetBtn").addEventListener("click", () => {
-      const el = document.getElementById("greeting");
-      el.textContent = greetings[Math.floor(Math.random() * greetings.length)];
+    /* ============ 深色模式 ============ */
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      document.body.classList.toggle('dark');
     });
 
-    // 3. 深色模式切换
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-    });
+    /* ============ MQTT 实时同步（多设备） ============ */
+    var BROKERS = [
+      'wss://broker.emqx.io:8084/mqtt',
+      'wss://broker.hivemq.com:8884/mqtt'
+    ];
+    var brokerIndex = 0;
+    var everConnected = false;
+
+    function startMqtt() {
+      if (brokerIndex >= BROKERS.length) {
+        setStatus('未连接服务器，仅本机庆祝（同步不可用）', 'off');
+        return;
+      }
+      var url = BROKERS[brokerIndex];
+      var client;
+      try {
+        client = window.mqtt.connect(url, {
+          keepalive: 30,
+          reconnectPeriod: 6000,
+          connectTimeout: 8000
+        });
+      } catch (e) {
+        brokerIndex++; startMqtt(); return;
+      }
+      mqttClient = client;
+
+      client.on('connect', function () {
+        everConnected = true;
+        setStatus('已连接 · PC 和手机实时同步', 'ok');
+        client.subscribe(TOPIC, { qos: 0 });
+      });
+      client.on('message', function (topic, payload) {
+        try {
+          var m = JSON.parse(payload.toString());
+          if (m && typeof m.count === 'number') {
+            var isNew = m.count > total;
+            setTotal(m.count);
+            if (isNew) {
+              celebrate();
+              updateLastTap(m.source || '网友', m.t || Date.now());
+              showBanner((m.source || '网友') + ' 点了一下，一起庆祝吧！');
+            }
+          }
+        } catch (e) {}
+      });
+      client.on('close', function () {
+        setStatus('连接断开，重连中…', '');
+        // 从未连上过就换下一个服务器
+        if (!everConnected) { brokerIndex++; startMqtt(); }
+      });
+      client.on('error', function () {});
+    }
+
+    function loadMqttLib() {
+      if (window.mqtt) { startMqtt(); return; }
+      // jsdelivr 没加载出来就换 unpkg
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/mqtt@5.14.1/dist/mqtt.min.js';
+      s.onload = function () {
+        if (window.mqtt) startMqtt();
+        else setStatus('未连接服务器，仅本机庆祝（同步不可用）', 'off');
+      };
+      s.onerror = function () {
+        setStatus('未连接服务器，仅本机庆祝（同步不可用）', 'off');
+      };
+      document.head.appendChild(s);
+    }
+    loadMqttLib();
   </script>
 </body>
 </html>
